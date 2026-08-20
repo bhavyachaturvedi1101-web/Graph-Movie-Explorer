@@ -16,6 +16,7 @@ interface Movie {
   id: string;
   title: string;
   releaseYear: number;
+  poster?: string;
   directors: string[];
   actors: string[];
 }

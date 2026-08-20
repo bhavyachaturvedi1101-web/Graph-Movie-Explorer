@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
 import { driver } from '@/lib/neo4j';
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
-  // Await params in next.js 15+ if needed, but for 14/13 it's fine. 
-  // Let's just use the id directly. Wait, Next.js 15 requires awaiting params. Let's just do it cleanly.
-  const movieId = params.id;
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  // Await params in next.js 15+
+  const resolvedParams = await params;
+  const movieId = resolvedParams.id;
 
   if (!movieId) {
     return NextResponse.json({ error: "Movie ID is required" }, { status: 400 });
